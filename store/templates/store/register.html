@@ -1,0 +1,21 @@
+{% extends 'store/base.html' %}
+
+{% block title %}
+register
+{% endblock %}
+
+{% block content %}
+
+<h1> Account creation</h1>
+
+<form method = "POST">
+
+    {% csrf_token %}
+    {{form.as_p}}
+    <button>
+        register
+    </button>
+</form>
+
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        {% block title %}
+        {% endblock %}
+
+    </title>
+
+    <link rel="stylesheet"
+    href="{% static 'store/styles/base.css' %}">
+
+    {% block css %}
+    {% endblock %}
+
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            <a href="/">MINI STORE</a>
+        </div>
+
+        <div class = "search-box">
+            <form action = "{% url 'search' %}">
+                <input 
+                    type = "text",
+                    name = "q", 
+                    placeholder="search products ..."
+                >
+            </form>
+           
+        </div>
+
+
+        <div class="links">
+
+            <a href="/">HOME</a>
+
+            <a href="{% url 'cart' %}">
+                CART
+            </a>
+
+            {% if user.is_authenticated %}
+
+                <span>
+                    Hello, {{user.username}}
+                </span>
+
+                <a href = "{% url 'logout' %}">
+                    logout
+                </a>
+
+            {% else %}
+                <a href ="{% url 'register'  %}">
+                    register
+                </a>
+                <a href =" {% url 'login'  %}">
+                    login
+                </a>
+                
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>

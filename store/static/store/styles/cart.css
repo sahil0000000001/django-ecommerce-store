@@ -1,0 +1,145 @@
+/* Page */
+
+body{
+    background-color: #f4f4f4;
+}
+
+h1{
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    font-size: 42px;
+}
+
+
+/* Product Card */
+
+.product-card{
+
+    width: 800px;
+
+    margin: 30px auto;
+
+    background-color: white;
+
+    border-radius: 20px;
+
+    box-shadow: 0px 3px 15px rgba(0,0,0,.15);
+
+    padding: 25px;
+
+    text-align: center;
+
+}
+
+
+/* Product Image */
+
+.product-card img{
+
+    width: 170px;
+
+    height: 170px;
+
+    object-fit: contain;
+
+    display: block;
+
+    margin: auto;
+
+}
+
+
+/* Product Name */
+
+.product-card h2{
+
+    margin-top: 20px;
+
+    font-size: 30px;
+
+}
+
+
+/* Price */
+
+.product-card h3{
+
+    color: green;
+
+    margin-top: 15px;
+
+    font-size: 25px;
+
+}
+
+
+/* Quantity and Subtotal */
+
+.product-card p{
+
+    font-size: 20px;
+
+    margin: 15px 0;
+
+}
+
+
+/* Buttons */
+
+.product-card a{
+
+    display: inline-block;
+
+    margin: 10px;
+
+    padding: 12px 20px;
+
+    text-decoration: none;
+
+    background-color: black;
+
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+
+    transition: .3s;
+
+}
+
+
+.product-card a:hover{
+
+    background-color: #444;
+
+}
+
+
+/* Total Price Box */
+
+.total-price{
+
+    width: 400px;
+
+    margin: 50px auto;
+
+    background-color: #111;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+}
+
+
+.total-price h2{
+
+    font-size: 32px;
+
+}

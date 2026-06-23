@@ -1,0 +1,32 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}
+{{category.name}}
+{% endblock %}
+
+{% block css %}
+<link rel= "stylesheet" href= "{% static '/store/styles/categories.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h1>{{ category.name }}</h1>
+<div class = "products">
+    {% for product in products %}
+    <div class = "product-card">
+        <img src = "{{product.image.url}}">
+        <h2>{{product.title}}</h2>
+        <h3> ₹ {{product.price}}
+        <a href ="{% url 'product-detail' product.slug %}"> VIEW PRODUCT</a>
+    </div>
+
+
+
+    {% endfor %}
+
+</div>
+
+
+
+{% endblock %}

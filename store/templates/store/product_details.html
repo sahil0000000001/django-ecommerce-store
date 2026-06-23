@@ -1,0 +1,43 @@
+{% extends 'store/base.html' %}
+
+{% load static %}
+
+{% block title %}
+
+{{product.title}}
+
+{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'store/styles/product_details.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+    
+    
+<div class = "container">
+    <div class = "image-section">
+        <img src = "{{product.image.url}}">
+    </div>
+    
+
+    <div class = "info">
+        <h1> {{product.title}}</h1>
+        <h3>Category: {{ product.category }}</h3>
+        <h2> ₹{{product.price}}</h2>
+        <a href = "{% url 'add_to_cart' product.id %}">ADD TO CART</a>
+        <p> {{product.description}}</p>
+
+        
+        <a href = "{% url 'Home' %}">BACK TO STORE</a>
+
+    </div>
+</div>
+
+
+
+
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}
+
+cart
+
+{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+href="{% static 'store/styles/cart.css' %}">
+
+{% endblock %}
+
+
+
+
+
+
+{% block content %}
+
+<h1>YOUR CART</h1>
+{% for item in cart_items %}
+<div class="product-card">
+    <img src = "{{ item.product.image.url}}">
+
+    <h2>{{ item.product.title }}</h2>
+
+    <h3>₹{{ item.product.price}}</h3>
+
+    <p> quantity : {{ item.quantity }}</p>
+
+    <a href ="{% url 'increase_quantity' item.product.id %}"> + </a>
+    <a href = "{% url 'decrease_quantity' item.product.id %}"> - </a>
+    <a href = "{% url 'remove_item' item.product.id %}"> REMOVE </a>
+    <p>Subtotal :{{ item.subtotal }}</p>
+</div>
+{% endfor %}
+
+
+<div class="total-price"> 
+
+    <h2> Total price : {{total}}</h2>
+
+</div>
+
+
+
+{% endblock %}
